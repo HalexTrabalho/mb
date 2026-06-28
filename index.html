@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Tamanhos de Placas-Mãe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .flashcard:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card-front, .card-back {
+            backface-visibility: hidden;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <header class="py-10 text-center px-4">
+        <h1 class="text-4xl font-bold text-slate-900 mb-4">Guia de Placas-Mãe</h1>
+        <p class="text-slate-600 max-w-2xl mx-auto">Explore as vantagens e especificações técnicas de cada formato de placa-mãe, do minúsculo Pico-ITX aos gigantes de servidor.</p>
+    </header>
+
+    
+    <main class="container mx-auto px-4 pb-20">
+        <h2 class="text-2xl font-semibold text-slate-700 mb-6">Formatos Compactos e Especiais</h2>
+        <div id="compact-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            <!-- Cards de nicho -->
+        </div>
+
+        <h2 class="text-2xl font-semibold text-slate-700 mb-6 mt-12">Padrões de Mercado e Escritório</h2>
+        <div id="market-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            <!-- Cards de mercado -->
+        </div>
+
+        <h2 class="text-2xl font-semibold text-slate-700 mb-6 mt-12">Entusiastas e Profissionais (High-End)</h2>
+        <div id="enthusiast-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Cards de alta performance -->
+        </div>
+    </main>
+
+    <script>
+        const boards = [
+            { name: "Pico-ITX", size: "100x72 mm", desc: "O menor formato, do tamanho de um cartão de crédito. CPU/RAM soldados. Foco em automação, robótica e sinalização." },
+            { name: "Nano-ITX", size: "120x120 mm", desc: "Extremamente eficiente (6-12W). Ideal para dispositivos ligados 24/7 sem ventilação e com consumo baixíssimo de energia" },
+            { name: "Mini-ITX", size: "170x170 mm", desc: "O padrão dos PCs compactos de alta performance. Suporta CPUs desktop e 1 slot PCIe para GPU dedicada." },
+            { name: "Thin Mini-ITX", size: "170x170 mm", desc: "Perfil fino (25mm). Perfeito para PCs All-in-One, sistemas silenciosos sob a TV ou sistemas escondidos atrás de monitores." },
+            { name: "Micro-ATX (mATX)", size: "244x244 mm", desc: "Melhor custo-benefício. Suporta até 4 slots de RAM e múltiplos slots PCIe, com expansão suficiente para a maioria dos usuários. Ideal para integrar GPU." },
+            { name: "Flex ATX", size: "229x191 mm", desc: "Design focado em PCs empresariais compactos e sistemas integrados. Raro no varejo, comum em OEMs." },
+            { name: "ATX", size: "305x244 mm", desc: "O padrão da indústria desde 1995. Alta expansibilidade e compatibilidade." },
+            { name: "E-ATX", size: "305x330 mm", desc: "Foco em alta performance e overclock. VRMs robustos para processadores topo de linha. Placas mais largas com VRMs robustos para processadores (Core i9/Ryzen 9)." },
+            { name: "XL-ATX", size: "355x263 mm", desc: "Espaço extra para múltiplos GPUs em paralelo. Usado em aprendizado de máquina e renderização." },
+            { name: "SSI CEB", size: "305x267 mm", desc: "Padrão de servidor. Suporta CPUs Xeon/EPYC e memória ECC para evitar erros de dados." },
+            { name: "SSI EEB", size: "305x330 mm", desc: "Placas de processador duplo. Foco em render farms e cálculos científicos pesados." },
+            { name: "WTX", size: "356x425 mm", desc: "Formato histórico e legado gigante da década de 90. O maior já produzido, precursor das estações de trabalho modernas." }
+        ];
+
+         function createCard(board) {
+            const card = document.createElement('div');
+            card.className = "flashcard h-64 perspective-1000 cursor-pointer";
+            card.innerHTML = `
+                <div class="card-inner relative w-full h-full shadow-lg rounded-2xl">
+                    <div class="card-front absolute w-full h-full bg-white p-6 rounded-2xl flex flex-col justify-center items-center text-center border border-slate-100">
+                        <h2 class="text-2xl font-bold text-blue-600">${board.name}</h2>
+                        <p class="text-slate-400 mt-2">${board.size}</p>
+                    </div>
+                    <div class="card-back absolute w-full h-full bg-blue-600 p-6 rounded-2xl flex flex-col justify-center items-center text-center text-white">
+                        <p class="text-lg font-medium">${board.desc}</p>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        const compactGrid = document.getElementById('compact-grid');
+        const marketGrid = document.getElementById('market-grid');
+        const enthusiastGrid = document.getElementById('enthusiast-grid');
+
+        // Distribuição: Compactos (0-3), Mercado (4-6), High-End (7-11)
+        boards.slice(0, 4).forEach(board => compactGrid.appendChild(createCard(board)));
+        boards.slice(4, 7).forEach(board => marketGrid.appendChild(createCard(board)));
+        boards.slice(7).forEach(board => enthusiastGrid.appendChild(createCard(board)));
+    </script>
+	
+	<center> <h3 class="text-2xl font-semibold text-slate-700 mb-6">Conclusão: Não existe um tamanho "vencedor". A escolha ideal depende inteiramente do que você está construindo, seja um dispositivo ultra-compacto, um PC gamer ou uma estação de trabalho profissional.</h3> </center>
+
+</body>
+</html>
